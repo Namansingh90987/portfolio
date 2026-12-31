@@ -1657,6 +1657,43 @@
                 animation: none
             }
         }
+
+        /* ===== RESUME ===== */
+        .resume-card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px
+        }
+
+        .rc-head {
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        .rc-head h3 {
+            margin: 0 0 4px;
+            font-size: 1.15rem
+        }
+
+        .rc-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .92rem
+        }
+
+        .rc-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .rc-actions .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer
+        }
     </style>
 </head>
 
@@ -1953,7 +1990,8 @@
                         Science stream (PCM), building a strong foundation in Mathematics and Physics that fuels my
                         passion for Computer Science.</p>
                     <div class="tags">
-                        <span>Physics</span><span>Chemistry</span><span>Mathematics</span><span>CBSE</span></div>
+                        <span>Physics</span><span>Chemistry</span><span>Mathematics</span><span>CBSE</span>
+                    </div>
                 </div>
             </div>
             <div class="tl-item">
@@ -2021,8 +2059,9 @@
                     <p>Full Stack Developer · B.Tech CSE, Parul University · Vadodara, Gujarat</p>
                 </div>
             </div>
-            <div class="rc-actions"><button class="btn p" id="openRes" type="button">Open Resume</button><button
-                    class="btn" id="dlRes" type="button">Download</button></div>
+            <div class="rc-actions"><a class="btn p" id="openRes" href="resume.html" target="_blank"
+                    rel="noopener noreferrer">Open Resume</a><a class="btn" id="dlRes"
+                    href="resume.html?print=1" target="_blank" rel="noopener noreferrer">Download PDF</a></div>
             <p id="resMsg" style="margin:0;color:var(--muted);font-size:.9rem"></p>
         </div>
     </section>
@@ -2198,20 +2237,8 @@
     </script>
     <script>
         (function () {
-            var RES = 'https://namansingh90987.github.io/portfolio/';
-            var openBtn = document.getElementById('openRes'), dl = document.getElementById('dlRes'), msg = document.getElementById('resMsg');
-            function say(s) { if (msg) msg.textContent = s }
-            if (openBtn) {
-                openBtn.addEventListener('click', function () {
-                    var w = window.open(RES, '_blank', 'noopener,noreferrer');
-                    if (!w) { say('Your browser blocked the new tab. Click Download instead, or allow pop-ups for this page.') }
-                });
-            }
-            if (dl) {
-                dl.addEventListener('click', function () {
-                    var l = document.createElement('a'); l.href = RES; l.target = '_blank'; l.rel = 'noopener noreferrer'; document.body.appendChild(l); l.click(); l.remove();
-                });
-            }
+            var msg = document.getElementById('resMsg');
+            if (msg) msg.textContent = '';
         })();
     </script>
 </body>
